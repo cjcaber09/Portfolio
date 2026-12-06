@@ -39,11 +39,17 @@ export function ProjectFigure({
   )
 }
 
-// Phone screens, about 200px each from 640px and a third of the phone below.
+// Beyond one row, phone screens wrap three to a row at a smaller size, about
+// 125px each from 640px, so a longer set doesn't double the figure's height.
+const ONE_ROW = 3
+
+// Phone screens, three across: about 200px each from 640px when they fit in
+// one row, and a third of the phone below 640px.
 function PhoneScreens({ figure, number }: { figure: Figure; number: number }) {
   const open = useOpenMedia()
+  const compact = figure.screens.length > ONE_ROW
   return (
-    <ul className="grid grid-cols-3 gap-3 sm:gap-5">
+    <ul className={`grid grid-cols-3 gap-3 sm:gap-5 ${compact ? 'sm:max-w-[26rem] sm:gap-x-4' : ''}`}>
       {figure.screens.map((screen, index) => (
         <li key={screen.name}>
           <button type="button" onClick={() => open(index)} className="group block w-full cursor-zoom-in">
@@ -53,7 +59,7 @@ function PhoneScreens({ figure, number }: { figure: Figure; number: number }) {
                 src={variant.src}
                 width={figure.width}
                 height={figure.height}
-                sizes="(min-width: 640px) 220px, 32vw"
+                sizes={compact ? '(min-width: 640px) 140px, 32vw' : '(min-width: 640px) 220px, 32vw'}
                 alt={screen.description}
                 style={{ aspectRatio: `${figure.width} / ${figure.height}` }}
                 className={`h-auto w-full border border-ds-rule object-cover object-top transition-colors duration-[120ms] group-hover:border-ds-ink ${variant.className}`}

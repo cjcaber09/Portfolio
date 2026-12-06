@@ -382,16 +382,17 @@ export const projects: Project[] = [
       'A mobile budget tracker built with Expo, React Native, TypeScript, and Supabase. Receipt scanning (Gemini structured extraction with a Vision text fallback), monthly category budgets, bills, manually tracked account balances, and spending reports share one phone-focused app with light and dark themes. Money crosses the API as exact decimal strings, and row-level security keeps each owner’s records separate.',
     tech: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'TanStack Query', 'Gemini'],
     // The Android build (1.0.3, 116 MB, over GitHub's file limit) is shared
-    // from Google Drive, which opens on a page with its download button.
+    // from Google Drive, which opens on a page with its download button. It
+    // leads: a recruiter can install and try the app.
     links: [
-      { url: 'https://github.com/cjcaber09/budget-app', label: 'View Source' },
       { url: 'https://drive.google.com/file/d/1Cfl9JodarSqV-JQuqgks2hbbNjJpFoh0/view', label: 'Android APK' },
+      { url: 'https://github.com/cjcaber09/budget-app', label: 'View Source' },
     ],
     figure: {
       width: 772,
       height: 1688,
       caption:
-        'Overview, Transactions, and Reports, shown in the theme this page is using. React Native Web captures at a 390 × 844 phone viewport; every name and amount is synthetic.',
+        'Recording money (Overview, Transactions, Add transaction) and reviewing it (Reports, Category budget, Cash flow), shown in the theme this page is using. React Native Web captures at a 390 × 844 phone viewport; every name and amount is synthetic.',
       screens: [
         {
           name: 'Overview',
@@ -407,10 +408,31 @@ export const projects: Project[] = [
           srcDark: '/projects/budget-tracker/02-transactions-dark.png',
         },
         {
+          name: 'Add transaction',
+          description:
+            'Budget Tracker Add transaction form, opened from the + action: expense, income or transfer, amount, category, payment method, and date.',
+          src: '/projects/budget-tracker/04-add-transaction-light.png',
+          srcDark: '/projects/budget-tracker/04-add-transaction-dark.png',
+        },
+        {
           name: 'Reports',
           description: 'Budget Tracker Reports screen: monthly report controls and progress against each category budget.',
           src: '/projects/budget-tracker/03-reports-light.png',
           srcDark: '/projects/budget-tracker/03-reports-dark.png',
+        },
+        {
+          name: 'Category budget',
+          description:
+            'Budget Tracker Groceries budget: ₱8,000.00 of the ₱40,000.00 monthly allowance, with the category’s spending, remaining amount, and history.',
+          src: '/projects/budget-tracker/07-category-budget-light.png',
+          srcDark: '/projects/budget-tracker/07-category-budget-dark.png',
+        },
+        {
+          name: 'Cash flow',
+          description:
+            'Budget Tracker detailed cash flow for December 2026: income, expenses, and net cash flow, above a filterable transaction history.',
+          src: '/projects/budget-tracker/08-cash-flow-report-light.png',
+          srcDark: '/projects/budget-tracker/08-cash-flow-report-dark.png',
         },
       ],
     },
@@ -423,7 +445,14 @@ export const projects: Project[] = [
     description:
       'Building a multi-tenant hotel reservations platform with a Node.js/Express + Prisma API and a React/Vite frontend for both guest booking and hotel admin workflows. Postgres (Supabase) enforces tenant isolation via Row-Level Security and a database-level exclusion constraint that prevents double-booking a room, with Zod schemas shared between API validation and frontend forms.',
     tech: ['React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'Zod'],
+    // The deployed staff app on Render leads, for trying it live: it opens on
+    // the staff sign-in, with sign-up for a new hotel. The walkthroughs show
+    // the app without an account.
     links: [
+      {
+        url: 'https://booking-app-web.onrender.com/admin/login',
+        label: 'Live Admin App',
+      },
       {
         url: 'https://app.supademo.com/demo/cmrmhhh940dyqqm57eawx9chv?utm_source=link',
         label: 'User-Facing Demo',
@@ -431,12 +460,6 @@ export const projects: Project[] = [
       {
         url: 'https://app.supademo.com/demo/cmrmhk97e0e1qqm57nxq2oj4k',
         label: 'Admin-Facing Demo',
-      },
-      // The deployed staff app on Render, for trying it live: it opens on the
-      // staff sign-in, with sign-up for a new hotel.
-      {
-        url: 'https://booking-app-web.onrender.com/admin/login',
-        label: 'Live Admin App',
       },
     ],
     figure: {
