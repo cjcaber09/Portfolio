@@ -20,6 +20,12 @@ function ProjectText({ project, index }: { project: Project; index: number }) {
         <span className="text-[0.9375rem] text-ds-accent tabular-nums">{entryNumber('projects', index)}</span>
         <span>{project.title}</span>
       </h3>
+      {project.status && (
+        <p className="mt-2 inline-flex items-center gap-1.5 border border-ds-rule px-1.5 py-0.5 text-[0.6875rem] font-bold tracking-[0.06em] text-ds-ink-2 uppercase [font-stretch:85%]">
+          <span aria-hidden="true" className="size-2 bg-ds-cell-off" />
+          {project.status}
+        </p>
+      )}
       <p className="mt-3 max-w-[65ch] text-[0.9375rem] leading-[1.65] text-ds-ink-2">{project.description}</p>
       <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.8125rem]">
         <span className="font-bold text-ds-ink-2">Built with</span>

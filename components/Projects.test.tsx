@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, screen, within } from '@testing-library/react'
 import { Projects } from './Projects'
 import { projects } from '@/data/content'
+import { projectAnchorId } from './about/sections'
 
 describe('Projects', () => {
   it('renders every project title, description, and tech tag', () => {
@@ -30,6 +31,17 @@ describe('Projects', () => {
         expect(within(figure).getByText(project.figure!.video.name)).toBeInTheDocument()
       }
     })
+  })
+
+  it('marks projects still being built with their status, and only those', () => {
+    render(<Projects />)
+    const inProgress = projects.filter((project) => project.status)
+    expect(inProgress.length).toBeGreaterThan(0)
+    inProgress.forEach((project) => {
+      const entry = document.getElementById(projectAnchorId(project))!
+      expect(within(entry).getByText(project.status!)).toBeInTheDocument()
+    })
+    expect(screen.getAllByText(/^In progress$/)).toHaveLength(inProgress.length)
   })
 
   it('never renders literal TODO text', () => {
