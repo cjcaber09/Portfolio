@@ -77,6 +77,8 @@ export interface Project {
   tech: string[]
   links?: ProjectLink[]
   figure?: ProjectFigure
+  // Set for work still being built ("In progress"); finished projects have none.
+  status?: string
 }
 
 export interface StackTechnology {
@@ -130,7 +132,7 @@ export const experience: ExperienceEntry[] = [
   {
     title: 'Web Developer',
     company: 'Andy Experiences',
-    dates: 'July 2026 — Present',
+    dates: 'July 2026 — November 2026',
     bullets: [
       'Designed and built the company website, including SEO integration and web performance optimization.',
       'Developed a custom WordPress plugin tailored to internal needs.',
@@ -270,6 +272,7 @@ export const projects: Project[] = [
   // poster is its title card, and its chapters are the brief's YouTube ones.
   {
     title: 'helpme — Cover Letters You Can Check',
+    status: 'In progress',
     description:
       'A local AI app that writes short cover letters from your own resume. Every claim cites the resume line or portfolio project it came from, and code, not the model, checks each citation before the letter is shown. A Claude-powered job-search agent searches job boards, ranks postings against the resume, and splits out sites that charge applicants to apply and postings that ask for a fee. It runs locally with a hard monthly budget and a log of every AI call.',
     tech: ['TypeScript', 'React', 'Node.js', 'Express', 'Claude API', 'Zod'],
@@ -334,6 +337,7 @@ export const projects: Project[] = [
   // debug preview build with synthetic data, light and dark, unmodified.
   {
     title: 'Costify — Food Costing and Counter App',
+    status: 'In progress',
     description:
       'A Flutter app for small food businesses, built on Supabase. It turns recipes and supplier prices into an exact cost per serving, and runs the counter (orders, pre-orders, stock, purchasing, and staff) with permissions and an audit trail enforced in the database. Every change goes through one retry-safe PostgreSQL function, money uses exact decimal arithmetic, and staff receive only the cost data their permissions allow.',
     tech: ['Flutter', 'Dart', 'Riverpod', 'Supabase', 'PostgreSQL'],
@@ -368,15 +372,21 @@ export const projects: Project[] = [
     },
   },
   // Facts and captures from the project's portfolio handoff (Budget-management/
-  // portfolio/README.md). The screenshots are React Native Web captures with
-  // synthetic fixtures, and the caption says so. Each is cropped from 780 to
-  // 772px wide to drop the browser's scrollbar thumb; the app is untouched.
+  // portfolio/README.md). The screenshots are its 2026-12-07 React Native Web
+  // captures (commit 98b490e) with synthetic fixtures, and the caption says so.
+  // Each is cropped from 780 to 772px wide to drop the browser's scrollbar
+  // thumb; the app is untouched.
   {
     title: 'Budget Tracker',
     description:
       'A mobile budget tracker built with Expo, React Native, TypeScript, and Supabase. Receipt scanning (Gemini structured extraction with a Vision text fallback), monthly category budgets, bills, manually tracked account balances, and spending reports share one phone-focused app with light and dark themes. Money crosses the API as exact decimal strings, and row-level security keeps each owner’s records separate.',
     tech: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'TanStack Query', 'Gemini'],
-    links: [{ url: 'https://github.com/cjcaber09/budget-app', label: 'View Source' }],
+    // The Android build (1.0.3, 116 MB, over GitHub's file limit) is shared
+    // from Google Drive, which opens on a page with its download button.
+    links: [
+      { url: 'https://github.com/cjcaber09/budget-app', label: 'View Source' },
+      { url: 'https://drive.google.com/file/d/1Cfl9JodarSqV-JQuqgks2hbbNjJpFoh0/view', label: 'Android APK' },
+    ],
     figure: {
       width: 772,
       height: 1688,
@@ -391,7 +401,8 @@ export const projects: Project[] = [
         },
         {
           name: 'Transactions',
-          description: 'Budget Tracker Transactions screen: search, type filters, and the list of recorded activity.',
+          description:
+            'Budget Tracker Transactions screen: search, type filters, and recorded activity, each entry showing the account balance before and after it.',
           src: '/projects/budget-tracker/02-transactions-light.png',
           srcDark: '/projects/budget-tracker/02-transactions-dark.png',
         },
@@ -420,6 +431,12 @@ export const projects: Project[] = [
       {
         url: 'https://app.supademo.com/demo/cmrmhk97e0e1qqm57nxq2oj4k',
         label: 'Admin-Facing Demo',
+      },
+      // The deployed staff app on Render, for trying it live: it opens on the
+      // staff sign-in, with sign-up for a new hotel.
+      {
+        url: 'https://booking-app-web.onrender.com/admin/login',
+        label: 'Live Admin App',
       },
     ],
     figure: {
